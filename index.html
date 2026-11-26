@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alojamientos Marleny · Casas completas en Puerto Maldonado</title>
+<meta name="description" content="Casas completas para familias y grupos en Puerto Maldonado, Madre de Dios. Aire acondicionado, cocina equipada y lavandería propia. Reserva por WhatsApp.">
+<meta property="og:title" content="Alojamientos Marleny — Puerto Maldonado">
+<meta property="og:description" content="Casas completas para familias y grupos en Puerto Maldonado. Reserva por WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --selva:#1F3A2E;      /* verde de monte, color principal */
+    --caoba:#7A4A2A;      /* madera de los techos y muebles */
+    --rio:#B8925A;        /* el río Madre de Dios, café con leche */
+    --piedra:#EEF1EC;     /* fondo claro, frío */
+    --tinta:#1A1D1B;
+    --gris:#5D645F;
+    --linea:#D3D9D2;
+    --radio:6px;
+    --ancho:1120px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--piedra);color:var(--tinta);font:400 17px/1.6 "Work Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  img,video{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--rio);outline-offset:3px;border-radius:2px}
+  h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+  .envoltura{max-width:var(--ancho);margin:0 auto;padding:0 24px}
+
+  /* Barra superior */
+  .barra{position:absolute;inset:0 0 auto 0;z-index:5;color:#fff}
+  .barra .envoltura{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .marca{font-family:Spectral,serif;font-size:21px;font-weight:600;text-decoration:none}
+  .barra nav{display:flex;gap:28px;font-size:15px}
+  .barra nav a{text-decoration:none;opacity:.9}
+  .barra nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+  @media (max-width:720px){.barra nav{display:none}}
+
+  /* Portada: la foto manda */
+  .portada{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;color:#fff;background:var(--selva)}
+  .portada .foto{position:absolute;inset:0;overflow:hidden}
+  .portada .foto img{width:100%;height:100%;object-fit:cover}
+  .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,22,.45) 0%,rgba(15,30,22,0) 30%,rgba(15,30,22,.15) 55%,rgba(15,30,22,.82) 100%)}
+  .portada .texto{position:relative;z-index:2;padding-bottom:72px;width:100%}
+  .portada h1{font-size:clamp(44px,8vw,104px);font-weight:400;max-width:11ch}
+  .portada p{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:20px 0 32px;opacity:.92}
+  .lugar{font-size:15px;opacity:.85;margin-bottom:18px}
+
+  .boton{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:var(--radio);font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+  .boton-whatsapp{background:#fff;color:var(--selva)}
+  .boton-whatsapp:hover{background:var(--piedra)}
+  .boton-whatsapp svg{width:20px;height:20px;fill:#25D366}
+  .boton-borde{border:1.5px solid currentColor;color:var(--selva);background:transparent}
+  .boton-borde:hover{background:var(--selva);color:#fff}
+
+  /* Espacio reservado para fotos y videos que aún no llegan */
+  .pendiente{background:
+      repeating-linear-gradient(90deg,rgba(122,74,42,.10) 0 2px,transparent 2px 14px),
+      linear-gradient(160deg,#D9CBB4,#C4AE8C);
+    display:flex;align-items:flex-end;padding:14px;color:#4A3420;font-size:14px;min-height:100%}
+  .portada .pendiente{background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 16px),
+      linear-gradient(160deg,#35584A,#1F3A2E 60%,#5B3A22);
+    align-items:flex-start;justify-content:flex-end;padding:96px 24px;color:rgba(255,255,255,.55)}
+
+  /* Datos rápidos bajo la portada */
+  .resumen{background:#fff;border-bottom:1px solid var(--linea)}
+  .resumen ul{list-style:none;margin:0 auto;padding:28px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .resumen li{font-size:15px;color:var(--gris)}
+  .resumen strong{display:block;font-family:Spectral,serif;font-size:22px;font-weight:600;color:var(--tinta)}
+  @media (max-width:720px){.resumen ul{grid-template-columns:1fr 1fr}}
+
+  /* Cada local */
+  .local{padding:104px 0 32px}
+  .local + .local{border-top:1px solid var(--linea)}
+  .local-cabecera{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:40px}
+  .local h2{font-size:clamp(36px,5vw,60px)}
+  .local-cabecera p{margin:0;color:var(--gris);max-width:52ch}
+  @media (max-width:820px){.local-cabecera{grid-template-columns:1fr;gap:16px}}
+
+  /* Galería: una foto grande y una tira que se desliza */
+  .galeria{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:240px 240px;gap:10px}
+  .galeria figure{margin:0;border-radius:var(--radio);overflow:hidden;position:relative}
+  .galeria figure:first-child{grid-row:1 / 3}
+  .galeria img{width:100%;height:100%;object-fit:cover}
+  .tira{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 6px;margin-top:0}
+  .tira figure{flex:0 0 260px;height:180px;margin:0;border-radius:var(--radio);overflow:hidden;scroll-snap-align:start}
+  .tira img{width:100%;height:100%;object-fit:cover}
+  @media (max-width:720px){
+    .galeria{grid-template-columns:1fr;grid-template-rows:300px}
+    .galeria figure:not(:first-child){display:none}
+    .galeria figure:first-child{grid-row:auto}
+  }
+
+  .detalle{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:56px}
+  .detalle h3{font-size:24px;margin-bottom:16px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{padding:12px 0;border-bottom:1px solid var(--linea);display:flex;justify-content:space-between;gap:16px}
+  .lista li span:last-child{color:var(--gris);text-align:right}
+  .incluye{columns:2;column-gap:32px;list-style:none;margin:0;padding:0}
+  .incluye li{padding:8px 0 8px 22px;position:relative;break-inside:avoid}
+  .incluye li::before{content:"";position:absolute;left:0;top:17px;width:10px;height:2px;background:var(--caoba)}
+  @media (max-width:820px){.detalle{grid-template-columns:1fr;gap:40px}.incluye{columns:1}}
+
+  .video{margin-top:56px;border-radius:var(--radio);overflow:hidden;aspect-ratio:16/9;background:var(--selva)}
+  .video video{width:100%;height:100%;object-fit:cover}
+
+  .reservar-local{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+
+  /* Ubicación */
+  .ubicacion{background:var(--selva);color:#fff;padding:96px 0;margin-top:72px}
+  .ubicacion .envoltura{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .ubicacion h2{font-size:clamp(32px,4vw,48px);margin-bottom:20px}
+  .ubicacion p{opacity:.85;max-width:44ch}
+  .ubicacion dl{margin:28px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:15px}
+  .ubicacion dt{opacity:.7}
+  .ubicacion dd{margin:0}
+  .mapa{border-radius:var(--radio);overflow:hidden;aspect-ratio:4/3;background:#2B4A3C}
+  .mapa iframe{width:100%;height:100%;border:0;filter:saturate(.7)}
+  @media (max-width:820px){.ubicacion .envoltura{grid-template-columns:1fr}}
+
+  /* Contacto */
+  .contacto{padding:104px 0;text-align:left}
+  .contacto h2{font-size:clamp(36px,5vw,56px);max-width:16ch}
+  .contacto p{color:var(--gris);max-width:50ch;margin:20px 0 32px}
+  .contacto .boton-whatsapp{background:var(--selva);color:#fff}
+  .contacto .boton-whatsapp:hover{background:#163026}
+  .contacto .boton-whatsapp svg{fill:#fff}
+  .plataformas{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+
+  footer{border-top:1px solid var(--linea);padding:32px 0 96px;font-size:14px;color:var(--gris)}
+  footer .envoltura{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  footer a{text-underline-offset:3px}
+
+  /* Botón fijo en celulares */
+  .fijo{position:fixed;left:16px;right:16px;bottom:16px;z-index:10;display:none;justify-content:center;background:var(--selva);color:#fff;box-shadow:0 8px 24px rgba(15,30,22,.35)}
+  .fijo svg{fill:#fff}
+  @media (max-width:720px){.fijo{display:flex}}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     DATOS PARA COMPLETAR
+     Busca "PENDIENTE" en este archivo: ahí van tus fotos, nombres,
+     número de WhatsApp y enlaces de Airbnb/Booking.
+     ============================================================ -->
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="#">Alojamientos Marleny</a>
+    <nav aria-label="Secciones">
+      <a href="#casa-1">Casa 1</a>
+      <a href="#casa-2">Casa 2</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto">Reservar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="portada">
+  <div class="foto">
+    <!-- PENDIENTE: foto principal (fachada o sala, horizontal). Reemplaza el div por:
+         <img src="fotos/portada.jpg" alt="Fachada de la casa"> -->
+    <div class="pendiente"></div>
+  </div>
+  <div class="envoltura texto">
+    <div class="lugar">Puerto Maldonado, Madre de Dios</div>
+    <h1>Tu casa en la selva</h1>
+    <p>Casas completas para familias y grupos, con aire acondicionado, cocina equipada y lavandería propia. A minutos del centro y de la salida a Tambopata.</p>
+    <a class="boton boton-whatsapp" href="#contacto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      Consultar disponibilidad
+    </a>
+  </div>
+</section>
+
+<section class="resumen" aria-label="En resumen">
+  <ul class="envoltura">
+    <li><strong>2 casas</strong>completas, solo para tu grupo</li>
+    <li><strong>Hasta 8</strong>personas por casa</li>
+    <li><strong>Aire acondicionado</strong>en los ambientes</li>
+    <li><strong>Lavandería</strong>propia en cada casa</li>
+  </ul>
+</section>
+
+<main>
+  <!-- ======================= CASA 1 ======================= -->
+  <article class="local" id="casa-1">
+    <div class="envoltura">
+      <div class="local-cabecera">
+        <h2>Casa 1<!-- PENDIENTE: nombre de la casa --></h2>
+        <p>Casa amplia de techos y muebles de madera, con pisos de cerámico frescos para el calor. Tres dormitorios, sala grande con TV, una segunda sala de estar y comedor para ocho.</p>
+      </div>
+
+      <!-- PENDIENTE: fotos. Cambia cada <div class="pendiente"> por <img src="fotos/casa1-sala.jpg" alt="Sala"> -->
+      <div class="galeria">
+        <figure><div class="pendiente">Sala principal</div></figure>
+        <figure><div class="pendiente">Dormitorio</div></figure>
+        <figure><div class="pendiente">Cocina</div></figure>
+      </div>
+      <div class="tira" aria-label="Más fotos de la Casa 1">
+        <figure><div class="pendiente">Comedor</div></figure>
+        <figure><div class="pendiente">Sala de estar</div></figure>
+        <figure><div class="pendiente">Dormitorio 2</div></figure>
+        <figure><div class="pendiente">Dormitorio 3</div></figure>
+        <figure><div class="pendiente">Baño</div></figure>
+        <figure><div class="pendiente">Lavandería</div></figure>
+        <figure><div class="pendiente">Fachada</div></figure>
+      </div>
+
+      <div class="detalle">
+        <div>
+          <h3>La casa</h3>
+          <ul class="lista">
+            <li><span>Dormitorios</span><span>3, con varias camas</span></li>
+            <li><span>Capacidad</span><span>Hasta 8 personas</span></li>
+            <li><span>Baños</span><span>1</span></li>
+            <li><span>Precio por noche</span><span>Consultar</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Qué incluye</h3>
+          <ul class="incluye">
+            <li>Aire acondicionado</li>
+            <li>Sala grande con TV</li>
+            <li>Segunda sala de estar</li>
+            <li>Comedor para 8</li>
+            <li>Cocina equipada</li>
+            <li>Refrigeradora grande</li>
+            <li>Lavandería propia</li>
+            <li>Casa completa, sin compartir</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PENDIENTE: video. Cambia el div por:
+           <video src="videos/casa1.mp4" controls playsinline preload="metadata" poster="fotos/portada.jpg"></video> -->
+      <!-- PENDIENTE: video --><div class="video" hidden><div class="pendiente"></div></div>
+
+      <div class="reservar-local">
+        <a class="boton boton-borde" href="#contacto">Reservar la Casa 1</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- ======================= CASA 2 ======================= -->
+  <article class="local" id="casa-2">
+    <div class="envoltura">
+      <div class="local-cabecera">
+        <h2>Casa 2<!-- PENDIENTE: nombre --></h2>
+        <!-- PENDIENTE: descripción de la segunda casa -->
+        <p>Casa completa en Puerto Maldonado, con aire acondicionado, cocina equipada y lavandería propia. Escríbenos para conocer su distribución y disponibilidad.</p>
+      </div>
+
+      <div class="galeria">
+        <figure><div class="pendiente">Sala principal</div></figure>
+        <figure><div class="pendiente">Dormitorio</div></figure>
+        <figure><div class="pendiente">Cocina</div></figure>
+      </div>
+      <div class="tira" aria-label="Más fotos de la Casa 2">
+        <figure><div class="pendiente">Comedor</div></figure>
+        <figure><div class="pendiente">Dormitorio 2</div></figure>
+        <figure><div class="pendiente">Baño</div></figure>
+        <figure><div class="pendiente">Lavandería</div></figure>
+        <figure><div class="pendiente">Fachada</div></figure>
+      </div>
+
+      <div class="detalle">
+        <div>
+          <h3>La casa</h3>
+          <ul class="lista">
+            <li><span>Dormitorios</span><span>Consultar</span></li>
+            <li><span>Capacidad</span><span>Consultar</span></li>
+            <li><span>Baños</span><span>Consultar</span></li>
+            <li><span>Precio por noche</span><span>Consultar</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Qué incluye</h3>
+          <ul class="incluye">
+            <li>Aire acondicionado</li>
+            <li>Cocina equipada</li>
+            <li>Lavandería propia</li>
+            <li>Casa completa, sin compartir</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PENDIENTE: video --><div class="video" hidden><div class="pendiente"></div></div>
+
+      <div class="reservar-local">
+        <a class="boton boton-borde" href="#contacto">Reservar la Casa 2</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<section class="ubicacion" id="ubicacion">
+  <div class="envoltura">
+    <div>
+      <h2>En Puerto Maldonado</h2>
+      <p>La puerta de entrada a la Reserva Nacional Tambopata y al lago Sandoval. Te enviamos la ubicación exacta por WhatsApp al confirmar tu reserva.</p>
+      <dl>
+        <dt>Aeropuerto</dt><dd>Aeropuerto Padre Aldamiz (PEM)</dd>
+        <dt>Llegada</dt><dd>Desde las 2:00 p. m. <!-- PENDIENTE: confirmar hora --></dd>
+        <dt>Salida</dt><dd>Hasta las 11:00 a. m. <!-- PENDIENTE: confirmar hora --></dd>
+      </dl>
+    </div>
+    <div class="mapa">
+      <iframe title="Mapa de Puerto Maldonado" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-69.22%2C-12.62%2C-69.14%2C-12.56&amp;layer=mapnik"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="envoltura">
+    <h2>Escríbenos y separa tus fechas</h2>
+    <p>Dinos cuántas personas son y qué días llegan. Te respondemos por WhatsApp con la disponibilidad y el precio.</p>
+    <!-- PENDIENTE: cambia 51900000000 por el número de WhatsApp (con 51 adelante, sin espacios) -->
+    <a class="boton boton-whatsapp" href="https://wa.me/51997031028?text=Hola%2C%20quisiera%20consultar%20disponibilidad" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      Escribir por WhatsApp
+    </a>
+    <div class="plataformas" hidden>
+      <!-- PENDIENTE: enlaces de tus anuncios -->
+      <a class="boton boton-borde" href="#" aria-disabled="true">Ver en Airbnb</a>
+      <a class="boton boton-borde" href="#" aria-disabled="true">Ver en Booking</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="envoltura">
+    <span>Alojamientos Marleny PEM · Puerto Maldonado, Perú</span>
+    <a href="privacidad.html">Política de privacidad</a>
+  </div>
+</footer>
+
+<a class="boton fijo" href="#contacto">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+  Consultar por WhatsApp
+</a>
+
+</body>
+</html>
